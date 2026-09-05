@@ -36,12 +36,7 @@ For camera run,
 ros2 launch realsense2_camera rs_launch.py
 ```
 
-To run the examples, first make sure that the robot is running and then on seperate terminals run,
-
-```bash
-source install/setup.bash
-ros2 launch capabilities2_server capabilities2_server.launch.py
-```
+To run the examples, first make sure that the robot is running.
 
 ```bash
 export OPENAI_API_KEY=
@@ -51,12 +46,20 @@ ros2 launch fp_perception server.launch.py
 ```
 
 ```bash
-export OPENAI_API_KEY=
-source install/setup.bash
-ros2 launch prompt_bridge prompt_bridge.launch.py
-```
-
-```bash
 source install/setup.bash
 ros2 launch fp_perception_capabilities system.launch.py filename:=perception_1.xml
 ```
+
+The `system.launch.py` wrapper now starts Fabric, Capabilities2, and prompt tools automatically.
+
+If the selected plan needs prompt-based generation or prompt-backed perception reasoning, the default launch already includes prompt tools:
+
+```bash
+export OPENAI_API_KEY=
+source install/setup.bash
+ros2 launch fp_perception_capabilities system.launch.py filename:=perception_1.xml
+```
+
+Add `start_prompt_tools:=false` when you want to exclude `prompt_bridge` from this launch.
+
+Add `start_experience_stack:=true` when you also want the Experience and Supervisor stacks composed into the same launch.
