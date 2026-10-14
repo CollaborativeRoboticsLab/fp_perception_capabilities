@@ -1,0 +1,8 @@
+%YAML 1.1
+---
+name: FpPerceptionLaunchRunner
+spec_type: provider
+spec_version: 1.2
+description: "The provider that launches the fp_perception server used by the perception capability runners."
+implements: fp_perception_capabilities/FpPerceptionLaunchRunner
+runner: fp_perception/server.launch.py

@@ -8,6 +8,9 @@ description: "The provider for audio transcription requests based on audio data 
 							This uses perception stack transcription"
 implements: fp_perception_capabilities/TranscribeRunner
 runner: capabilities2_runner::TranscribeRunner
+depends_on:
+  "fp_perception_capabilities/FpPerceptionLaunchRunner":
+    provider: "fp_perception_capabilities/FpPerceptionLaunchRunner"
 
 definition:
   command: "<Runner interface=fp_perception_capabilities/TranscribeRunner provider=fp_perception_capabilities/TranscribeRunner use_device='$value' audio_request_window='$value' />"

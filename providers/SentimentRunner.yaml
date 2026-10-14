@@ -8,6 +8,9 @@ description: "The provider for sentiment analysis requests using text or live au
 							stack to analyze the emotional condition of a conversation."
 implements: fp_perception_capabilities/SentimentRunner
 runner: capabilities2_runner::SentimentRunner
+depends_on:
+  "fp_perception_capabilities/FpPerceptionLaunchRunner":
+    provider: "fp_perception_capabilities/FpPerceptionLaunchRunner"
 
 definition:
   command: "<Runner interface=fp_perception_capabilities/SentimentRunner provider=fp_perception_capabilities/SentimentRunner text='$value' use_device='$value' audio_request_window='$value' />"

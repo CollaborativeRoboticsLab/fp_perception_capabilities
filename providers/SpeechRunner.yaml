@@ -7,6 +7,9 @@ spec_version: 1.2
 description: "The provider for speech synthesis requests using the perception stack."
 implements: fp_perception_capabilities/SpeechRunner
 runner: capabilities2_runner::SpeechRunner
+depends_on:
+  "fp_perception_capabilities/FpPerceptionLaunchRunner":
+    provider: "fp_perception_capabilities/FpPerceptionLaunchRunner"
 
 definition:
   command: "<Runner interface=fp_perception_capabilities/SpeechRunner provider=fp_perception_capabilities/SpeechRunner use_device='$value' text='$value' voice='$value' instructions='$value' />"

@@ -17,6 +17,7 @@
   <depend>capabilities2_runner</depend>
   <depend>capabilities2_events</depend>
   <depend>tinyxml2_vendor</depend>
+  <exec_depend>fp_perception</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
@@ -58,6 +59,15 @@
 
     <capability_provider>
       providers/ImageAnalysisRunner.yaml
+    </capability_provider>
+
+    <!-- FpPerceptionLaunchRunner -->
+    <capability_interface>
+      interfaces/FpPerceptionLaunchRunner.yaml
+    </capability_interface>
+
+    <capability_provider>
+      providers/FpPerceptionLaunchRunner.yaml
     </capability_provider>
 
   </export>

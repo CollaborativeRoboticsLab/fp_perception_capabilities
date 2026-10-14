@@ -7,6 +7,9 @@ spec_version: 1.2
 description: "The provider for image analysis requests using the perception stack."
 implements: fp_perception_capabilities/ImageAnalysisRunner
 runner: capabilities2_runner::ImageAnalysisRunner
+depends_on:
+  "fp_perception_capabilities/FpPerceptionLaunchRunner":
+    provider: "fp_perception_capabilities/FpPerceptionLaunchRunner"
 definition:
   command: "<Runner interface=fp_perception_capabilities/ImageAnalysisRunner provider=fp_perception_capabilities/ImageAnalysisRunner prompt='$prompt' use_device='$use_device' />"
   configuration_parameters:

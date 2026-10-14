@@ -1,0 +1,20 @@
+%YAML 1.1
+---
+name: FpPerceptionLaunchRunner
+spec_version: 1.2
+spec_type: interface
+description: "This capability launches the fp_perception stack and serves as the shared runtime dependency for perception capabilities that require the perception service endpoints."
+interface:
+  services:
+    "/perception/transcription":
+      type: "fp_perception_msgs::srv::PerceptionTranscribe"
+      description: "Service endpoint exposed by the perception stack for speech-to-text requests."
+    "/perception/speech":
+      type: "fp_perception_msgs::srv::PerceptionSpeech"
+      description: "Service endpoint exposed by the perception stack for text-to-speech requests."
+    "/perception/sentiment_analysis":
+      type: "fp_perception_msgs::srv::PerceptionSentiment"
+      description: "Service endpoint exposed by the perception stack for sentiment analysis requests."
+    "/perception/image_analysis":
+      type: "fp_perception_msgs::srv::PerceptionImageAnalysis"
+      description: "Service endpoint exposed by the perception stack for image analysis requests."
