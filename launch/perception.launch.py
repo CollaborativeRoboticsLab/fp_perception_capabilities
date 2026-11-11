@@ -8,7 +8,7 @@ def generate_launch_description():
 
     # load config file
     perception_config = os.path.join(
-        get_package_share_directory('fp_perception_capabilities'), 'config', 'config.yaml')
+        get_package_share_directory('fp_perception_capabilities'), 'config', 'perception_config.yaml')
 
     # create perception node
     perception_server = Node(
