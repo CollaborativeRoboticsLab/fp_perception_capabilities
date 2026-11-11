@@ -5,4 +5,10 @@ spec_type: provider
 spec_version: 1.2
 description: "The provider that launches the fp_perception server used by the perception capability runners."
 implements: fp_perception_capabilities/FpPerceptionLaunchRunner
-runner: fp_perception/server.launch.py
+runner: fp_perception_capabilities/perception.launch.py
+definition:
+  launch_readiness:
+    service:
+      name: /perception/transcription
+      type: fp_perception_msgs/srv/PerceptionTranscribe
+      timeout: 60.0

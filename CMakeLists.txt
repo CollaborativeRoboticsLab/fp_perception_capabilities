@@ -53,7 +53,7 @@ install(DIRECTORY include/
   DESTINATION include
 )
 
-install(DIRECTORY interfaces providers launch plans
+install(DIRECTORY interfaces providers launch plans config
   DESTINATION share/${PROJECT_NAME}
 )
 

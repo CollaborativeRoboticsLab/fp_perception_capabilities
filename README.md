@@ -36,16 +36,11 @@ For camera run,
 ros2 launch realsense2_camera rs_launch.py
 ```
 
-To run the examples, first make sure that the robot is running.
+To run the examples, make sure the robot and any required camera or microphone drivers are running. The perception service is started on demand by `FpPerceptionLaunchRunner` when a perception capability needs it; do not launch a second perception server.
 
 ```bash
 export OPENAI_API_KEY=
 export HUGGINGFACE_API_KEY=
-source install/setup.bash
-ros2 launch fp_perception server.launch.py
-```
-
-```bash
 source install/setup.bash
 ros2 launch fp_perception_capabilities system.launch.py filename:=perception_1.xml
 ```
@@ -62,4 +57,4 @@ ros2 launch fp_perception_capabilities system.launch.py filename:=perception_1.x
 
 Add `start_prompt_tools:=false` when you want to exclude `prompt_bridge` from this launch.
 
-Add `start_experience_stack:=true` when you also want the Experience and Supervisor stacks composed into the same launch.
+Experience is integrated into Fabric. Supervisor functionality is provided by the relevant packages; there is no separate Experience/Supervisor launch flag.
